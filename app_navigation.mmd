@@ -1,0 +1,30 @@
+graph TD
+    %% App Entry Flow
+    Start([App Launch]) --> Splash[Splash Screen]
+    Splash --> |Check Auth| Login[Login Screen]
+    Splash --> |If Logged In| Dashboard[Dashboard Screen]
+    Login --> |Success| Dashboard
+    
+    %% Bottom Navigation
+    Dashboard --> BottomNav{Bottom Navigation}
+    BottomNav --> |Tab 1| Dashboard
+    BottomNav --> |Tab 2| AssetList[Asset List Screen]
+    BottomNav --> |Tab 3| IssueLog[Issue Log Screen]
+    BottomNav --> |Tab 4| Report[Report Screen]
+    
+    %% Dashboard Specific Actions
+    Dashboard --> |Start Audit| HealthCheck[Health Check Wizard]
+    Dashboard --> |View Repairs| RepairList[Repair List Screen]
+    
+    %% Asset Management
+    AssetList --> |Add New| AddEditAsset[Add/Edit Asset Screen]
+    AssetList --> |Select Asset| AssetDetail[Asset Detail Screen]
+    AssetDetail --> |Edit| AddEditAsset
+    
+    %% Health Check Wizard Flow
+    HealthCheck --> |Next Asset| HealthCheck
+    HealthCheck --> |Finish| Dashboard
+    
+    %% Issues & Repairs
+    IssueLog --> |Report New Issue| ReportIssue([Report Issue Form])
+    RepairList --> |Update Status| UpdateRepair([Update Repair Status])
